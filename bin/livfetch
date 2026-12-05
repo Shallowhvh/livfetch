@@ -1,0 +1,76 @@
+#!/bin/sh
+
+fail() {
+    printf 'livfetch: %s\n' "$1" >&2
+    exit "${2:-2}"
+}
+
+root=$(CDPATH='' cd -- "$(dirname -- "$0")/../livfetch" && pwd -P) || exit 1
+case "$#:${1-}" in
+    1:--help) exec cat "$root/help.txt" ;;
+    1:--version) printf 'livfetch %s\n' "$(cat "$root/VERSION")"; exit 0 ;;
+esac
+
+era=
+photo=
+protocol=
+while [ "$#" -gt 0 ]; do
+    case "$1" in
+        --era|--photo|--image-protocol)
+            case "${2-}" in
+                ''|--*) fail "$1 requires a value." ;;
+            esac
+            ;;
+        *) fail "unknown option '$1'. See livfetch --help." ;;
+    esac
+
+    case "$1" in
+        --era)
+            [ -z "$era" ] || fail "duplicate option '$1'."
+            era=$2 ;;
+        --photo)
+            [ -z "$photo" ] || fail "duplicate option '$1'."
+            photo=$2 ;;
+        --image-protocol)
+            [ -z "$protocol" ] || fail "duplicate option '$1'."
+            protocol=$2 ;;
+    esac
+    shift 2
+done
+
+case "${era:-guts}" in
+    sour|guts|vampire) era=${era:-guts} ;;
+    random)
+        number=$(od -An -N2 -tu2 /dev/urandom) || fail 'could not select a random era.' 1
+        case $((number % 3)) in
+            0) era=sour ;;
+            1) era=guts ;;
+            2) era=vampire ;;
+        esac ;;
+    *) fail "unknown era '$era'. Choose sour, guts, vampire, or random." ;;
+esac
+
+theme=$root/themes/$era
+set -- --config "$theme.jsonc"
+if [ -n "$photo" ]; then
+    protocol=${protocol:-sixel}
+    case "$protocol" in
+        sixel|kitty|iterm) ;;
+        *) fail "unknown image protocol '$protocol'. Choose sixel, kitty, or iterm." ;;
+    esac
+    [ -f "$photo" ] && [ -r "$photo" ] || fail "photo file not found or unreadable: $photo"
+    case "$photo" in
+        /*) ;;
+        *) photo=$PWD/$photo ;;
+    esac
+    set -- "$@" --logo-type "$protocol" --logo "$photo" --logo-width 29
+    if [ "$protocol" = iterm ]; then
+        set -- "$@" --logo-height 15 --logo-preserve-aspect-ratio true
+    fi
+else
+    [ -z "$protocol" ] || fail '--image-protocol requires --photo.'
+    set -- "$@" --file "$theme.txt"
+fi
+
+command -v fastfetch >/dev/null 2>&1 || fail 'Fastfetch is missing from PATH. Install Fastfetch 2.72.0 or later.' 127
+exec fastfetch "$@"

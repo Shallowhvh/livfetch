@@ -1,323 +1,108 @@
-# Fastfetch
+<p align="center">
+  <img src="livfetch/assets/banner.svg" alt="livfetch · Olivia Rodrigo Edition" width="960">
+</p>
 
-[![Benchmark](https://img.shields.io/badge/GitHub%20Pages-live-blue?logo=github)](https://fastfetch-cli.github.io/fastfetch/dev/bench)
-[![GitHub Workflow Status (with event)](https://img.shields.io/github/actions/workflow/status/fastfetch-cli/fastfetch/ci.yml)](https://github.com/fastfetch-cli/fastfetch/actions)
-[![GitHub license](https://img.shields.io/github/license/fastfetch-cli/fastfetch)](https://github.com/fastfetch-cli/fastfetch/blob/dev/LICENSE)
-[![GitHub contributors](https://img.shields.io/github/contributors/fastfetch-cli/fastfetch)](https://github.com/fastfetch-cli/fastfetch/graphs/contributors)
-[![GitHub top language](https://img.shields.io/github/languages/top/fastfetch-cli/fastfetch?logo=c&label=)](https://github.com/fastfetch-cli/fastfetch/blob/dev/CMakeLists.txt#L5)
-[![GitHub commit activity (branch)](https://img.shields.io/github/commit-activity/m/fastfetch-cli/fastfetch)](https://github.com/fastfetch-cli/fastfetch/commits)  
-[![homebrew downloads](https://img.shields.io/homebrew/installs/dm/fastfetch?logo=homebrew)](https://formulae.brew.sh/formula/fastfetch#default)
-[![GitHub all releases](https://img.shields.io/github/downloads/fastfetch-cli/fastfetch/total?logo=github)](https://github.com/fastfetch-cli/fastfetch/releases)  
-[![GitHub release (with filter)](https://img.shields.io/github/v/release/fastfetch-cli/fastfetch?logo=github)](https://github.com/fastfetch-cli/fastfetch/releases)
-[![latest packaged version(s)](https://repology.org/badge/latest-versions/fastfetch.svg)](https://repology.org/project/fastfetch/versions)
-[![Packaging status](https://repology.org/badge/tiny-repos/fastfetch.svg)](https://repology.org/project/fastfetch/versions)
-[![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/fastfetch-cli/fastfetch)
-[![中文README](https://img.shields.io/badge/%E4%B8%AD%E6%96%87-README-red)](README-cn.md)
+<p align="center"><strong>A brutally beautiful system information tool inspired by Olivia Rodrigo. 💜</strong></p>
 
-Fastfetch is a [neofetch](https://github.com/dylanaraps/neofetch)-like tool for fetching system information and displaying it in a visually appealing way. It is written mainly in C, with a focus on performance and customizability. Currently, it supports Linux, macOS, Windows 8.1+, Android, FreeBSD, OpenBSD, NetBSD, DragonFly, Haiku and SunOS (illumos, Solaris).
+<p align="center">
+  <a href="https://github.com/Shallowhvh/livfetch/actions/workflows/livfetch.yml"><img src="https://github.com/Shallowhvh/livfetch/actions/workflows/livfetch.yml/badge.svg" alt="Cross-platform tests"></a>
+  <a href="https://github.com/Shallowhvh/livfetch/releases/latest"><img src="https://img.shields.io/github/v/release/Shallowhvh/livfetch?color=9d73db&amp;label=release" alt="Latest release"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-664294" alt="MIT license"></a>
+</p>
 
-> Note: Fastfetch is only actively tested on x86-64 and aarch64 platforms. It may work on other platforms but is not guaranteed to do so.
+## Pick an era
 
-<img src="screenshots/example1.png" width="49%" align="left" />
-<img src="https://upload.wikimedia.org/wikipedia/commons/2/24/Transparent_Square_Tiles_Texture.png" width="49%" height="16px" align="left" />
-<img src="screenshots/example4.png" width="49%" align="left" />
-<img src="https://upload.wikimedia.org/wikipedia/commons/2/24/Transparent_Square_Tiles_Texture.png" width="49%" height="16px" align="left" />
-<img src="screenshots/example2.png" width="48%" align="top" />
-<img src="screenshots/example3.png" width="48%" align="top" />
-<img src="screenshots/example5.png" height="15%" align="top" />
+### GUTS · default
 
-According configuration files for examples are located [here](https://github.com/fastfetch-cli/fastfetch/tree/dev/presets/examples).
+Silver stars surround violet letter charms, with a scuffed frame around the hardware readout.
 
-There are [screenshots on different platforms](https://github.com/fastfetch-cli/fastfetch/wiki).
+<p><img src="https://github.com/Shallowhvh/livfetch/releases/latest/download/guts.png" alt="GUTS in XTerm, with purple G U T S charms and live system information" width="900"></p>
 
-## Installation
+### SOUR
 
-### Linux
+A lavender sticker sheet holds a butterfly, pink hearts and a scattering of pastel sparkles.
 
-Some distributions package outdated versions of fastfetch. Older versions receive no support, so please always try to use the latest version.
+<p><img src="https://github.com/Shallowhvh/livfetch/releases/latest/download/sour.png" alt="SOUR in XTerm, with a pastel butterfly and heart sticker sheet beside live system information" width="900"></p>
 
-<a href="https://repology.org/project/fastfetch/versions">
-    <img src="https://repology.org/badge/vertical-allrepos/fastfetch.svg?columns=2" alt="Packaging status" align="right">
-</a>
+### VAMPIRE
 
-* Ubuntu: [`ppa:zhangsongcui3371/fastfetch`](https://launchpad.net/~zhangsongcui3371/+archive/ubuntu/fastfetch) (Ubuntu 22.04 or newer; latest version)
-* Debian / Ubuntu: `apt install fastfetch` (Debian 13 or newer; Ubuntu 25.04 or newer)
-* Debian / Ubuntu: Download `fastfetch-linux-<proper architecture>.deb` from [Github release page](https://github.com/fastfetch-cli/fastfetch/releases/latest) and double-click it (for Ubuntu 20.04 or newer and Debian 11 or newer).
-* Arch Linux: `pacman -S fastfetch`
-* Fedora: `dnf install fastfetch`
-* Gentoo: `emerge --ask app-misc/fastfetch`
-* Alpine: `apk add --upgrade fastfetch`
-* NixOS: `nix-shell -p fastfetch`
-* openSUSE: `zypper install fastfetch`
-* ALT Linux: `apt-get install fastfetch`
-* Exherbo: `cave resolve --execute app-misc/fastfetch`
-* Solus: `eopkg install fastfetch`
-* Slackware: `sbopkg -i fastfetch`
-* Void Linux: `xbps-install fastfetch`
-* Venom Linux: `scratch install fastfetch`
+A silver moon and a bat fill an ivory gothic window edged in blood red.
 
-You may need `sudo`, `doas`, or `sup` to run these commands.
+<p><img src="https://github.com/Shallowhvh/livfetch/releases/latest/download/vampire.png" alt="VAMPIRE in XTerm, with a red gothic window framing a moon and bat beside live system information" width="900"></p>
 
-If fastfetch is not packaged for your distribution or an outdated version is packaged, [linuxbrew](https://brew.sh/) is a good alternative: `brew install fastfetch`
+The screenshots are captured from livfetch running in XTerm with Fastfetch on a Linux GitHub Actions runner. The release workflow attaches all three captures after the test matrix passes.
 
-### macOS
+## Install
 
-* [Homebrew](https://formulae.brew.sh/formula/fastfetch#default): `brew install fastfetch`
-* [MacPorts](https://ports.macports.org/port/fastfetch/): `sudo port install fastfetch`
+Install **Fastfetch 2.72.0 or later**, then download the livfetch archive for your platform from the [latest release](https://github.com/Shallowhvh/livfetch/releases/latest). Keep the extracted `bin/` and `livfetch/` directories together.
 
 ### Windows
 
-* [scoop](https://scoop.sh/#/apps?q=fastfetch): `scoop install fastfetch`
-* [Chocolatey](https://community.chocolatey.org/packages/fastfetch): `choco install fastfetch`
-* [winget](https://github.com/microsoft/winget-pkgs/tree/master/manifests/f/Fastfetch-cli/Fastfetch): `winget install fastfetch`
-* [MSYS2 MinGW](https://packages.msys2.org/base/mingw-w64-fastfetch): `pacman -S mingw-w64-<subsystem>-<arch>-fastfetch`
+```powershell
+winget install --exact --id Fastfetch-cli.Fastfetch
+```
 
-You may also download the program directly from [the GitHub releases page](https://github.com/fastfetch-cli/fastfetch/releases/latest) in the form of an archive file.
+Open a fresh Windows Terminal tab after installing Fastfetch. Extract `livfetch.zip` to a permanent directory and open PowerShell in the extracted folder containing `bin/`.
 
-### BSD systems
+```powershell
+$env:Path = "$(Resolve-Path .\bin);$env:Path"
+livfetch
+```
 
-* FreeBSD: `pkg install fastfetch`
-* NetBSD: `pkgin in fastfetch`
-* OpenBSD: `pkg_add fastfetch` (Snapshots only)
-* DragonFly BSD: `pkg install fastfetch` (Snapshots only)
+To make the command available in new terminals, add the same absolute `bin` directory to your user **Path** in Windows Environment Variables. If Windows blocks the downloaded PowerShell script, use `Unblock-File -LiteralPath .\livfetch\launch.ps1` from the extracted folder.
 
-### Android (Termux)
+### macOS and Linux
 
-* `pkg install fastfetch`
+On macOS, install Fastfetch with `brew install fastfetch`. On Linux, use your distribution's package or install an appropriate [upstream release](https://github.com/fastfetch-cli/fastfetch/releases/latest) if your package is older than 2.72.0.
 
-### Nightly
+From the directory containing the downloaded `livfetch.tar.gz`:
 
-<https://nightly.link/fastfetch-cli/fastfetch/workflows/ci/dev?preview>
+```sh
+mkdir -p "$HOME/.local/share"
+tar -xzf livfetch.tar.gz -C "$HOME/.local/share"
+export PATH="$HOME/.local/share/livfetch/bin:$PATH"
+livfetch
+```
 
-## Build from source
+Add the `export PATH` line to your shell profile for future sessions. You can also run `bin/livfetch` directly from an extracted archive or Git checkout. If your archive tool drops the executable bit, run `chmod +x bin/livfetch` once.
 
-See the Wiki: https://github.com/fastfetch-cli/fastfetch/wiki/Building
+### Uninstall
+
+Remove the livfetch `bin` entry from your user Path or shell profile, then delete the extracted livfetch directory. livfetch loads its own theme through Fastfetch's `--config` option. Your regular Fastfetch configuration and installation are independent.
 
 ## Usage
 
-* Run with default configuration: `fastfetch`
-* Run with [all supported modules](https://github.com/fastfetch-cli/fastfetch/wiki/Support+Status#available-modules) to find what interests you: `fastfetch -c all.jsonc`
-* View all data that fastfetch detects: `fastfetch -s <module1>[:<module2>][:<module3>] --format json`
-* Display help messages: `fastfetch --help`
-* Generate a minimal config file: `fastfetch [-s <module1>[:<module2>]] --gen-config [</path/to/config.jsonc>]`
-    * Use [The online configuration generator](https://fastfetch-cli.github.io/fastfetch-config/) to generate a full config file with all optional options
-
-## Customization
-
-Fastfetch uses JSONC (JSON with comments) for configuration. [See the Wiki for details](https://github.com/fastfetch-cli/fastfetch/wiki/Configuration). There are some premade config files in the [`presets`](presets) directory, including those used for the screenshots above. You can load them using `-c <filename>`. These files can serve as examples of the configuration syntax.
-
-Logos can also be heavily customized; see the [logo documentation](https://github.com/fastfetch-cli/fastfetch/wiki/Logo-options) for more information.
-
-### WARNING
-
-Fastfetch supports a `Command` module that can run arbitrary shell commands. If you copy-paste a config file from an untrusted source, it may contain malicious commands that can harm your system or compromise your privacy. Please always review the config file before using it.
-
-## FAQ
-
-### Q: Neofetch is good enough. Why do I need fastfetch?
-
-1. Fastfetch is actively maintained.
-2. Fastfetch is faster, as the name suggests.
-3. Fastfetch has a greater number of features, though by default it only has a few modules enabled; use `fastfetch -c all` to discover what you want.
-4. Fastfetch is more configurable. You can find more information in the Wiki: <https://github.com/fastfetch-cli/fastfetch/wiki/Configuration>.
-5. Fastfetch is more polished. For example, neofetch prints `555 MiB` in the Memory module and `23 G` in the Disk module, whereas fastfetch prints `555.00 MiB` and `22.97 GiB` respectively.
-6. Fastfetch is more accurate. For example, [neofetch never actually supports the Wayland protocol](https://github.com/dylanaraps/neofetch/pull/2395).
-
-### Q: Fastfetch shows my local IP address. Does it leak my privacy?
-
-A local IP address (10.x.x.x, 172.x.x.x, 192.168.x.x) has nothing to do with privacy. It only has meaning if you are on the same network, for example, if you connect to the same Wi-Fi network.
-
-Actually, the `Local IP` module is the most useful module for me personally. I (@CarterLi) have several VMs installed to test fastfetch and often need to SSH into them. With fastfetch running on shell startup, I never need to type `ip addr` manually.
-
-If you really don't like it, you can disable the `Local IP` module in `config.jsonc`.
-
-### Q: Where is the config file? I can't find it.
-
-Fastfetch does not generate a config file automatically. You can use `fastfetch --gen-config` to generate one. The config file will be saved in `~/.config/fastfetch/config.jsonc` by default. See the [Wiki for details](https://github.com/fastfetch-cli/fastfetch/wiki/Configuration).
-
-### Q: The configuration is so complex. Where is the documentation?
-
-Fastfetch uses JSON (with comments) for configuration. I suggest using an IDE with JSON schema support (like VSCode) to edit it.
-
-Alternatively, you can refer to the presets in the [`presets` directory](https://github.com/fastfetch-cli/fastfetch/tree/dev/presets).
-
-The **correct** way to edit the configuration:
-
-This is an example that [changes size prefix from MiB / GiB to MB / GB](https://github.com/fastfetch-cli/fastfetch/discussions/1014). Editor used: [helix](https://github.com/helix-editor/helix)
-
-[![asciicast](https://asciinema.org/a/1uF6sTPGKrHKI1MVaFcikINSQ.svg)](https://asciinema.org/a/1uF6sTPGKrHKI1MVaFcikINSQ)
-
-### Q: I WANT THE DOCUMENTATION!
-
-[Here is the documentation](https://github.com/fastfetch-cli/fastfetch/wiki/Json-Schema). It is generated from the [JSON schema](https://github.com/fastfetch-cli/fastfetch/blob/dev/doc/json_schema.json), but you might not find it very user-friendly.
-
-### Q: How can I customize the module output?
-
-Fastfetch uses `format` to generate output. For example, to make the `GPU` module show only the GPU name (leaving other information undisplayed), you can use:
-
-```jsonc
-{
-    "modules": [
-        {
-            "type": "gpu",
-            "format": "{name}" // See `fastfetch -h gpu-format` for details
-        }
-    ]
-}
+```sh
+livfetch
+livfetch --era sour
+livfetch --era guts
+livfetch --era vampire
+livfetch --era random
+livfetch --help
+livfetch --version
 ```
 
-...which is equivalent to `fastfetch -s gpu --gpu-format '{name}'`
+Pass a local photo with `--photo`. Use the protocol your terminal supports. Sixel is the default when a photo is supplied.
 
-See `fastfetch -h format` for information on basic usage. For module-specific formatting, see `fastfetch -h <module>-format`
-
-### Q: I have my own ASCII art / image file. How can I show it with fastfetch?
-
-Try `fastfetch -l /path/to/logo`. See the [logo documentation](https://github.com/fastfetch-cli/fastfetch/wiki/Logo-options) for details.
-
-If you just want to display the distro name in [FIGlet text](https://github.com/pwaller/pyfiglet):
-
-```bash
-# install pyfiglet and jq first
-pyfiglet -s -f small_slant $(fastfetch -s os --format json | jq -r '.[0].result.name') && fastfetch -l none
+```sh
+livfetch --era sour --photo "my photo.png" --image-protocol kitty
+livfetch --era vampire --photo "my photo.jpg" --image-protocol iterm
 ```
 
-![image](https://github.com/fastfetch-cli/fastfetch/assets/6134068/6466524e-ab8c-484f-848d-eec7ddeb7df2)
+Image rendering depends on the terminal and the Fastfetch build. For example, use the iTerm protocol in iTerm2, Kitty graphics in kitty, or Sixel in a Sixel-enabled terminal. On Linux, Fastfetch needs ImageMagick support for its Sixel and Kitty renderers. See the [Fastfetch image documentation](https://github.com/fastfetch-cli/fastfetch/wiki/Logo-options) for protocol details. The release contains original text artwork and no photos.
 
-### Q: My image logo behaves strangely. How can I fix it?
+## Compatibility
 
-See the troubleshooting section: <https://github.com/fastfetch-cli/fastfetch/wiki/Logo-options#troubleshooting>
+| Platform | Launcher | Fastfetch version in CI |
+| --- | --- | --- |
+| Windows x64 | Windows PowerShell 5.1 via `livfetch.cmd` | 2.72.0 |
+| macOS Apple Silicon and Intel | POSIX shell | 2.72.0 |
+| Linux x64 | POSIX shell | 2.72.0 |
 
-### Q: Fastfetch runs in black and white on shell startup. Why?
+Use a dark terminal with ANSI truecolor for the intended palettes. livfetch shows the OS, uptime, CPU, GPU, RAM, connected display resolution and refresh rate, and disk usage reported by Fastfetch. Headless hosts, VMs and some desktop stacks can report limited GPU or display details.
 
-This issue usually occurs when using fastfetch with `p10k`. There are known incompatibilities between fastfetch and p10k instant prompt.
-The p10k documentation clearly states that you should NOT print anything to stdout after `p10k-instant-prompt` is initialized. You should put `fastfetch` before the initialization of `p10k-instant-prompt` (recommended).
+## Credits
 
-You can always use `fastfetch --pipe false` to force fastfetch to run in colorful mode.
+Built on [Fastfetch](https://github.com/fastfetch-cli/fastfetch) by Linus Dierheimer, Carter Li and the Fastfetch contributors. The upstream [MIT license](LICENSE) covers the source and its copyright notices.
 
-### Q: Why do fastfetch and neofetch show different memory usage results?
-
-See [#1096](https://github.com/fastfetch-cli/fastfetch/issues/1096).
-
-### Q: Fastfetch shows fewer dpkg packages than neofetch. Is it a bug?
-
-1. Neofetch incorrectly counts `rc` packages for apt (packages that have been removed but still have configuration files remaining). See bug: https://github.com/dylanaraps/neofetch/issues/2278
-2. Neofetch incorrectly counts `gpg-pubkey` as packages for rpm. You may check the results of `dnf list --installed | wc -l` and `rpm -qa | wc -l` to see the difference.
-
-### Q: I use Debian / Ubuntu / Debian-derived distro. My GPU is detected as `XXXX Device XXXX (VGA compatible)`. Is this a bug?
-
-Try upgrading `pci.ids`: Download <https://pci-ids.ucw.cz/v2.2/pci.ids> and overwrite the file `/usr/share/hwdata/pci.ids`. For AMD GPUs, you should also upgrade `amdgpu.ids`: Download <https://gitlab.freedesktop.org/mesa/drm/-/raw/main/data/amdgpu.ids> and overwrite the file `/usr/share/libdrm/amdgpu.ids`
-
-Alternatively, you may try using `fastfetch --gpu-driver-specific`, which will make fastfetch attempt to ask the driver for the GPU name if supported.
-
-### Q: I get the error `Authorization required, but no authorization protocol specified` when running fastfetch as root
-
-Try `export XAUTHORITY=$HOME/.Xauthority`
-
-### Q: How can I change the colors of my ASCII logo?
-
-Try `fastfetch --logo-color-[1-9] <color>`, where `[1-9]` is the index of color placeholders.
-
-For example: `fastfetch --logo-color-1 red --logo-color-2 green`.
-
-In JSONC, you can use:
-
-```jsonc
-{
-    "logo": {
-        "color": {
-            "1": "red",
-            "2": "green"
-        }
-    }
-}
-```
-
-### Q: How do I hide a key?
-
-Set the key to a white space.
-
-```jsonc
-{
-    "key": " "
-}
-```
-
-### Q: How can I display images on Windows?
-
-#### Windows Terminal
-
-Windows Terminal supports the sixel image protocol only.
-
-```jsonc
-{
-  "logo": {
-    "type": "sixel", // DO NOT USE "auto"
-    "source": "C:/path/to/image.png", // ~ can be used to refer to the Windows user home directory
-    "width": <image-width-in-chars>, // Optional
-    "height": <image-height-in-chars> // Optional
-  }
-}
-```
-
-#### mintty and Wezterm
-
-mintty (used by Bash on Windows and MSYS2) and Wezterm (nightly build only) support the iTerm image protocol on Windows.
-
-In `config.jsonc`:  
-```json
-{
-  "logo": {
-    "type": "iterm",
-    "source": "C:/path/to/image.png",
-    "width": <image-width-in-chars>
-  }
-}
-```
-
-### Q: I want feature A / B / C. Will fastfetch support it?
-
-Fastfetch is a system information tool. We only accept hardware or system-level software feature requests. For most personal uses, I recommend using the `Command` module to implement custom functionality, which can be used to grab output from a custom shell script:
-
-```jsonc
-// This module shows the default editor
-{
-    "modules": [
-        {
-            "type": "command",
-            "text": "$EDITOR --version | head -1",
-            "key": "Editor"
-        }
-    ]
-}
-```
-
-Otherwise, please open a feature request in [GitHub Issues](https://github.com/fastfetch-cli/fastfetch/issues).
-
-### Q: I have questions. Where can I get help?
-
-* For usage questions, please start a discussion in [GitHub Discussions](https://github.com/fastfetch-cli/fastfetch/discussions).
-* For possible bugs, please open an issue in [GitHub Issues](https://github.com/fastfetch-cli/fastfetch/issues). Be sure to fill out the bug report template carefully to help developers investigate.
-
-## Donate
-
-If you find Fastfetch useful, please consider donating.
-
-* Current maintainer: [@CarterLi](https://paypal.me/zhangsongcui)
-* Original author: [@LinusDierheimer](https://github.com/sponsors/LinusDierheimer)
-
-## Code signing
-
-* Free code signing provided by [SignPath.io](https://about.signpath.io/), certificate by [SignPath Foundation](https://signpath.org/)
-* This program will not transfer any information to other networked systems unless specifically requested by the user or the person installing or operating it
-
-## Star History
-
-Give us a star to show your support!
-
-<a href="https://star-history.dera.page/#fastfetch-cli/fastfetch&Date">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://star-history.dera.page/svg?repos=fastfetch-cli/fastfetch&type=Date&theme=dark" />
-    <source media="(prefers-color-scheme: light)" srcset="https://star-history.dera.page/svg?repos=fastfetch-cli/fastfetch&type=Date" />
-    <img alt="Star History Chart" src="https://star-history.dera.page/svg?repos=fastfetch-cli/fastfetch&type=Date" />
-  </picture>
-</a>
+livfetch is an unofficial fan project. It is unaffiliated with and unendorsed by Olivia Rodrigo, her team, or her label.

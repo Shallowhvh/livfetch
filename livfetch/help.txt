@@ -1,0 +1,9 @@
+livfetch | Olivia Rodrigo Edition
+
+Usage: livfetch [--era sour|guts|vampire|random]
+                [--photo PATH [--image-protocol sixel|kitty|iterm]]
+       livfetch --help
+       livfetch --version
+
+GUTS is the default. Photos require a compatible terminal.
+The default photo protocol is sixel. Fastfetch renders the system information.

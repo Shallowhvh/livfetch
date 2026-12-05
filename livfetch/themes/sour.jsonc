@@ -1,0 +1,75 @@
+{
+  "$schema": "https://raw.githubusercontent.com/fastfetch-cli/fastfetch/2.72.0/doc/json_schema.json",
+  "logo": {
+    "type": "file",
+    "padding": {
+      "left": 1,
+      "right": 4
+    },
+    "color": {
+      "1": "#C8A8F7",
+      "2": "#FFA9D1",
+      "3": "#FAE2AC",
+      "4": "#E7D5FF"
+    }
+  },
+  "display": {
+    "brightColor": false,
+    "showErrors": true,
+    "separator": "  ~  ",
+    "color": {
+      "keys": "#DEBDF9",
+      "output": "#F9EEFF",
+      "separator": "#EE9DC6"
+    }
+  },
+  "modules": [
+    {
+      "type": "custom",
+      "key": "SOUR  <3  livfetch",
+      "keyColor": "#FFA9D1"
+    },
+    {
+      "type": "custom",
+      "key": " .-.-.-.  .-.-.-.  .-.-.-.",
+      "keyColor": "#EE9DC6"
+    },
+    "break",
+    {
+      "type": "os",
+      "key": ". OS     "
+    },
+    {
+      "type": "uptime",
+      "key": ". Uptime "
+    },
+    "break",
+    {
+      "type": "cpu",
+      "key": ". CPU    "
+    },
+    {
+      "type": "gpu",
+      "key": ". GPU    "
+    },
+    {
+      "type": "memory",
+      "key": ". RAM    "
+    },
+    {
+      "type": "display",
+      "key": ". Display",
+      "preciseRefreshRate": true
+    },
+    {
+      "type": "disk",
+      "key": ". Disk {mountpoint}"
+    },
+    "break",
+    {
+      "type": "custom",
+      "key": " '-------<3-------<3-------'",
+      "keyColor": "#EE9DC6"
+    }
+  ]
+}

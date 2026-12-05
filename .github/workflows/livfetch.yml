@@ -1,0 +1,122 @@
+name: livfetch
+
+on:
+  push:
+    branches: [dev, main]
+    tags: ['livfetch-v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    name: Smoke / ${{ matrix.runner }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: windows-2025
+            asset: fastfetch-windows-amd64.zip
+            sha256: 97f71d460f514acb8405aa861e7a957b8378d79f91ce17adfb1193e32a6b4038
+          - runner: ubuntu-24.04
+            asset: fastfetch-linux-amd64-polyfilled.tar.gz
+            sha256: 44bb19f0db710b85bfc321e901e650e1af90d2a40615fc593bda5b7bbcfceae5
+          - runner: macos-15
+            asset: fastfetch-macos-universal.tar.gz
+            sha256: 6da1b4fc3bc6276f962cd2d10ff237e1ddc2d356a5da8908db8208e330faa415
+          - runner: macos-15-intel
+            asset: fastfetch-macos-universal.tar.gz
+            sha256: 6da1b4fc3bc6276f962cd2d10ff237e1ddc2d356a5da8908db8208e330faa415
+
+    env:
+      FASTFETCH_VERSION: '2.72.0'
+      FASTFETCH_ASSET: ${{ matrix.asset }}
+      FASTFETCH_SHA256: ${{ matrix.sha256 }}
+
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+
+      - name: Install pinned Fastfetch
+        shell: bash
+        run: |
+          curl --fail --show-error --silent --location --retry 3 \
+            "https://github.com/fastfetch-cli/fastfetch/releases/download/$FASTFETCH_VERSION/$FASTFETCH_ASSET" \
+            --output "$FASTFETCH_ASSET"
+          python -c 'import hashlib, os, pathlib; assert hashlib.sha256(pathlib.Path(os.environ["FASTFETCH_ASSET"]).read_bytes()).hexdigest() == os.environ["FASTFETCH_SHA256"]'
+          mkdir fastfetch-ci
+          exe=fastfetch
+          if [[ "$RUNNER_OS" == Windows ]]; then
+            python -m zipfile -e "$FASTFETCH_ASSET" fastfetch-ci
+            exe=fastfetch.exe
+          else
+            tar -xf "$FASTFETCH_ASSET" -C fastfetch-ci
+          fi
+          binary=$(find "$PWD/fastfetch-ci" -type f -name "$exe" -print -quit)
+          test -n "$binary"
+          bindir=$(dirname "$binary")
+          if [[ "$RUNNER_OS" == Windows ]]; then
+            bindir=$(cygpath -w "$bindir")
+          fi
+          printf '%s\n' "$bindir" >> "$GITHUB_PATH"
+
+      - name: Validate themes and run each launcher command
+        shell: bash
+        run: |
+          fastfetch --version
+          test "$(fastfetch --version | awk 'NR == 1 {print $2}')" = "$FASTFETCH_VERSION"
+          curl --fail --show-error --silent --location --retry 3 \
+            "https://raw.githubusercontent.com/fastfetch-cli/fastfetch/$FASTFETCH_VERSION/doc/json_schema.json" \
+            --output fastfetch-schema.json
+          python -m pip install 'jsonschema>=4.23,<5'
+          python livfetch/tests/smoke.py fastfetch-schema.json
+
+      - name: Capture the three eras in XTerm
+        if: runner.os == 'Linux' && github.event_name != 'pull_request'
+        shell: bash
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends \
+            xterm xvfb xauth x11-utils imagemagick fonts-dejavu-core
+          xvfb-run -a -s '-screen 0 1600x900x24' sh livfetch/tests/capture.sh screenshots-ci
+
+      - uses: actions/upload-artifact@v7
+        if: runner.os == 'Linux' && github.event_name != 'pull_request'
+        with:
+          name: livfetch-terminal-screenshots
+          path: screenshots-ci/*.png
+          if-no-files-found: error
+
+  release:
+    name: Publish tested release
+    if: github.repository == 'Shallowhvh/livfetch' && startsWith(github.ref, 'refs/tags/livfetch-v')
+    needs: smoke
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/download-artifact@v8
+        with:
+          name: livfetch-terminal-screenshots
+          path: screenshots-ci
+
+      - name: Package and publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(cat livfetch/VERSION)
+          test "$GITHUB_REF_NAME" = "livfetch-v$version"
+          paths=(LICENSE README.md bin livfetch/VERSION livfetch/help.txt livfetch/launch.ps1 livfetch/themes livfetch/assets)
+          git archive --format=tar.gz --prefix=livfetch/ -o livfetch.tar.gz HEAD "${paths[@]}"
+          git archive --format=zip --prefix=livfetch/ -o livfetch.zip HEAD "${paths[@]}"
+          gh release create "$GITHUB_REF_NAME" --verify-tag --latest --title "v$version" \
+            --notes-file livfetch/RELEASE_NOTES.md livfetch.tar.gz livfetch.zip \
+            screenshots-ci/sour.png screenshots-ci/guts.png screenshots-ci/vampire.png
