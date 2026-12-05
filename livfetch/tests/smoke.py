@@ -7,6 +7,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+from base64 import b64decode
 from pathlib import Path
 
 from jsonschema import Draft7Validator
@@ -92,6 +93,19 @@ def check_launcher(install):
         assert message in run(install, *args, expected=2), args
 
 
+def check_windows_photo(install):
+    # Generate a one-pixel fixture in the temporary directory.
+    payload = (
+        "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAAAXNSR0IArs4c6QAAAARnQU1B"
+        "AACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAANSURBVBhXY/jP8P8/AAb+Av4jsC+e"
+        "AAAAAElFTkSuQmCC"
+    )
+    photo = install.parent / "local photo [test].png"
+    photo.write_bytes(b64decode(payload))
+    output = run(install, "--photo", photo.name, "--image-protocol", "iterm")
+    assert f"\x1b]1337;File=inline=1;width=29;height=15;preserveAspectRatio=1:{payload}\x07" in output
+
+
 if __name__ == "__main__":
     check_configs(Path(sys.argv[1]))
     with tempfile.TemporaryDirectory(prefix="livfetch test ") as directory:
@@ -99,4 +113,6 @@ if __name__ == "__main__":
         shutil.copytree(ROOT / "bin", install / "bin")
         shutil.copytree(ROOT / "livfetch", install / "livfetch", ignore=shutil.ignore_patterns("tests"))
         check_launcher(install)
+        if os.name == "nt":
+            check_windows_photo(install)
     print("All three Fastfetch configs and launcher smoke checks passed.")

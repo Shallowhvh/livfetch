@@ -59,7 +59,8 @@ if ($options.ContainsKey('--photo')) {
     if ($photo -isnot [IO.FileInfo]) {
         Stop-Livfetch "photo file not found: $($options['--photo'])"
     }
-    $fastfetchArgs += @('--logo-type', $protocol, '--logo', $photo.FullName, '--logo-width', '29')
+    # Windows PowerShell can give Fastfetch a pipe even in an interactive terminal.
+    $fastfetchArgs += @('--pipe', 'false', '--logo-type', $protocol, '--logo', $photo.FullName, '--logo-width', '29')
     if ($protocol -ceq 'iterm') {
         $fastfetchArgs += @('--logo-height', '15', '--logo-preserve-aspect-ratio', 'true')
     }
