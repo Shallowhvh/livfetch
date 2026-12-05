@@ -51,15 +51,14 @@ jobs:
             --output "$FASTFETCH_ASSET"
           python -c 'import hashlib, os, pathlib; assert hashlib.sha256(pathlib.Path(os.environ["FASTFETCH_ASSET"]).read_bytes()).hexdigest() == os.environ["FASTFETCH_SHA256"]'
           mkdir fastfetch-ci
-          exe=fastfetch
           if [[ "$RUNNER_OS" == Windows ]]; then
             python -m zipfile -e "$FASTFETCH_ASSET" fastfetch-ci
-            exe=fastfetch.exe
+            binary="$PWD/fastfetch-ci/fastfetch.exe"
           else
             tar -xf "$FASTFETCH_ASSET" -C fastfetch-ci
+            binary="$PWD/fastfetch-ci/${FASTFETCH_ASSET%.tar.gz}/usr/bin/fastfetch"
           fi
-          binary=$(find "$PWD/fastfetch-ci" -type f -name "$exe" -print -quit)
-          test -n "$binary"
+          test -f "$binary"
           bindir=$(dirname "$binary")
           if [[ "$RUNNER_OS" == Windows ]]; then
             bindir=$(cygpath -w "$bindir")
