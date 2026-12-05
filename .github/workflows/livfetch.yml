@@ -20,15 +20,19 @@ jobs:
       matrix:
         include:
           - runner: windows-2025
+            arch: X64
             asset: fastfetch-windows-amd64.zip
             sha256: 97f71d460f514acb8405aa861e7a957b8378d79f91ce17adfb1193e32a6b4038
           - runner: ubuntu-24.04
+            arch: X64
             asset: fastfetch-linux-amd64-polyfilled.tar.gz
             sha256: 44bb19f0db710b85bfc321e901e650e1af90d2a40615fc593bda5b7bbcfceae5
-          - runner: macos-15
+          - runner: macos-latest
+            arch: ARM64
             asset: fastfetch-macos-universal.tar.gz
             sha256: 6da1b4fc3bc6276f962cd2d10ff237e1ddc2d356a5da8908db8208e330faa415
           - runner: macos-15-intel
+            arch: X64
             asset: fastfetch-macos-universal.tar.gz
             sha256: 6da1b4fc3bc6276f962cd2d10ff237e1ddc2d356a5da8908db8208e330faa415
 
@@ -36,6 +40,7 @@ jobs:
       FASTFETCH_VERSION: '2.72.0'
       FASTFETCH_ASSET: ${{ matrix.asset }}
       FASTFETCH_SHA256: ${{ matrix.sha256 }}
+      EXPECTED_RUNNER_ARCH: ${{ matrix.arch }}
 
     steps:
       - uses: actions/checkout@v6
@@ -46,6 +51,7 @@ jobs:
       - name: Install pinned Fastfetch
         shell: bash
         run: |
+          test "$RUNNER_ARCH" = "$EXPECTED_RUNNER_ARCH"
           curl --fail --show-error --silent --location --retry 3 \
             "https://github.com/fastfetch-cli/fastfetch/releases/download/$FASTFETCH_VERSION/$FASTFETCH_ASSET" \
             --output "$FASTFETCH_ASSET"
